@@ -6,19 +6,19 @@
 
 <div class="page-heading">
     <span class="eyebrow">LEARN AT YOUR OWN PACE</span>
-    <h1>Python Learning Center</h1>
+    <h1>Python Error Learning Center</h1>
     <p class="muted">
-        Learn Python concepts with simple explanations and practical examples.
+        Understand common Python errors with simple explanations and practical examples.
     </p>
 </div>
 
 <div class="learning-intro panel">
     <div>
         <span class="eyebrow">YOUR NEXT STEP</span>
-        <h2>Build understanding, one concept at a time.</h2>
+        <h2>Understand errors. Improve your coding skills.</h2>
         <p>
-            Choose a topic, study the example code and practise it
-            in the Code Analysis workspace.
+            Learn why Python errors happen, study the examples
+            and practise identifying errors using CodeFix AI.
         </p>
     </div>
 
@@ -27,408 +27,365 @@
     </a>
 </div>
 
-
-<!-- PYTHON LESSONS -->
-
-<section class="lesson-grid">
-
-    {% for topic in topics %}
-
-    <article class="panel lesson-card">
-
-        <div class="lesson-top">
-            <span class="lesson-number">
-                {{ '%02d'|format(loop.index) }}
-            </span>
-
-            <span class="pill">{{ topic.level }}</span>
-        </div>
-
-        <h2>{{ topic.name }}</h2>
-
-        <p>{{ topic.description }}</p>
-
-        <div class="lesson-examples">
-            <span>KEY CONCEPTS</span>
-            <strong>{{ topic.examples }}</strong>
-        </div>
-
-        <a class="text-link" href="{{ url_for('analyze') }}">
-            Practise this topic →
-        </a>
-
-    </article>
-
-    {% endfor %}
-
-</section>
-
-
-<!-- PYTHON EXAMPLE CODE SECTION -->
+<!-- PYTHON ERROR LESSONS -->
 
 <div class="examples-heading">
-    <span class="eyebrow">PRACTICAL PYTHON</span>
-    <h2>Python Example Codes</h2>
+    <span class="eyebrow">PYTHON ERROR GUIDE</span>
+    <h2>10 Common Python Errors</h2>
     <p class="muted">
-        Explore these beginner-friendly examples and understand
-        how Python works.
+        Learn the causes, examples and possible solutions for common Python errors.
     </p>
 </div>
 
-
 <section class="code-example-grid">
 
-
-    <!-- 01 VARIABLES -->
-
+    <!-- 01 SYNTAX ERROR -->
     <article class="panel code-example-card">
-
         <span class="lesson-number">01</span>
-        <h3>Variables</h3>
+        <span class="pill">Beginner</span>
+        <h3>SyntaxError</h3>
+        <p>Occurs when Python code does not follow the correct syntax rules.</p>
 
-        <p>Variables are used to store information.</p>
+        <div class="lesson-examples">
+            <span>KEY CONCEPTS</span>
+            <strong>Brackets, quotation marks, colons and syntax</strong>
+        </div>
 
         <div class="example-code">
             <div class="code-header">
                 <span>PYTHON</span>
-                <button type="button" onclick="copyExample(this)">
-                    Copy code
-                </button>
+                <button type="button" onclick="copyExample(this)">Copy code</button>
             </div>
-
-            <pre><code>name = "Alex"
-age = 20
-
-print(name)
-print(age)</code></pre>
+            <pre><code>print("Hello World"</code></pre>
         </div>
 
         <div class="example-output">
-            <span>EXPECTED OUTPUT</span>
-            <pre>Alex
-20</pre>
+            <span>EXPECTED ERROR OUTPUT</span>
+            <pre>SyntaxError: '(' was never closed</pre>
         </div>
 
+        <div class="example-output">
+            <span>HOW TO FIX</span>
+            <pre>print("Hello World")</pre>
+        </div>
     </article>
 
-
-    <!-- 02 DATA TYPES -->
-
+    <!-- 02 INDENTATION ERROR -->
     <article class="panel code-example-card">
-
         <span class="lesson-number">02</span>
-        <h3>Data Types</h3>
+        <span class="pill">Beginner</span>
+        <h3>IndentationError</h3>
+        <p>Occurs when code inside a block is not properly indented.</p>
 
-        <p>Python supports different types of data.</p>
+        <div class="lesson-examples">
+            <span>KEY CONCEPTS</span>
+            <strong>Indentation, spaces and code blocks</strong>
+        </div>
 
         <div class="example-code">
             <div class="code-header">
                 <span>PYTHON</span>
-                <button type="button" onclick="copyExample(this)">
-                    Copy code
-                </button>
+                <button type="button" onclick="copyExample(this)">Copy code</button>
             </div>
-
-            <pre><code>name = "Python"
-age = 20
-price = 99.5
-is_active = True
-
-print(type(name))
-print(type(age))</code></pre>
+            <pre><code>if 10 &gt; 5:
+print("Ten is greater")</code></pre>
         </div>
 
         <div class="example-output">
-            <span>EXPECTED OUTPUT</span>
-            <pre>&lt;class 'str'&gt;
-&lt;class 'int'&gt;</pre>
+            <span>EXPECTED ERROR OUTPUT</span>
+            <pre>IndentationError: expected an indented block</pre>
         </div>
 
+        <div class="example-output">
+            <span>HOW TO FIX</span>
+            <pre>if 10 &gt; 5:
+    print("Ten is greater")</pre>
+        </div>
     </article>
 
-
-    <!-- 03 INPUT OUTPUT -->
-
+    <!-- 03 NAME ERROR -->
     <article class="panel code-example-card">
-
         <span class="lesson-number">03</span>
-        <h3>Input &amp; Output</h3>
+        <span class="pill">Beginner</span>
+        <h3>NameError</h3>
+        <p>Occurs when Python cannot find a variable or name that is being used.</p>
 
-        <p>Use input() to get information from users.</p>
+        <div class="lesson-examples">
+            <span>KEY CONCEPTS</span>
+            <strong>Variables, naming and variable declaration</strong>
+        </div>
 
         <div class="example-code">
             <div class="code-header">
                 <span>PYTHON</span>
-                <button type="button" onclick="copyExample(this)">
-                    Copy code
-                </button>
+                <button type="button" onclick="copyExample(this)">Copy code</button>
             </div>
-
-            <pre><code>name = input("Enter your name: ")
-
-print("Hello", name)</code></pre>
+            <pre><code>print(username)</code></pre>
         </div>
 
         <div class="example-output">
-            <span>EXPECTED OUTPUT</span>
-            <pre>Enter your name: Alex
-Hello Alex</pre>
+            <span>EXPECTED ERROR OUTPUT</span>
+            <pre>NameError: name 'username' is not defined</pre>
         </div>
 
+        <div class="example-output">
+            <span>HOW TO FIX</span>
+            <pre>username = "Alex"
+print(username)</pre>
+        </div>
     </article>
 
-
-    <!-- 04 OPERATORS -->
-
+    <!-- 04 TYPE ERROR -->
     <article class="panel code-example-card">
-
         <span class="lesson-number">04</span>
-        <h3>Operators</h3>
+        <span class="pill">Beginner</span>
+        <h3>TypeError</h3>
+        <p>Occurs when an operation is performed using incompatible data types.</p>
 
-        <p>Operators perform mathematical calculations.</p>
+        <div class="lesson-examples">
+            <span>KEY CONCEPTS</span>
+            <strong>Data types, strings, integers and type conversion</strong>
+        </div>
 
         <div class="example-code">
             <div class="code-header">
                 <span>PYTHON</span>
-                <button type="button" onclick="copyExample(this)">
-                    Copy code
-                </button>
+                <button type="button" onclick="copyExample(this)">Copy code</button>
             </div>
+            <pre><code>age = 20
+print("Age: " + age)</code></pre>
+        </div>
 
+        <div class="example-output">
+            <span>EXPECTED ERROR OUTPUT</span>
+            <pre>TypeError: can only concatenate str (not "int") to str</pre>
+        </div>
+
+        <div class="example-output">
+            <span>HOW TO FIX</span>
+            <pre>age = 20
+print("Age: " + str(age))</pre>
+        </div>
+    </article>
+
+    <!-- 05 INDEX ERROR -->
+    <article class="panel code-example-card">
+        <span class="lesson-number">05</span>
+        <span class="pill">Intermediate</span>
+        <h3>IndexError</h3>
+        <p>Occurs when trying to access a list or sequence position that does not exist.</p>
+
+        <div class="lesson-examples">
+            <span>KEY CONCEPTS</span>
+            <strong>Lists, indexing and list positions</strong>
+        </div>
+
+        <div class="example-code">
+            <div class="code-header">
+                <span>PYTHON</span>
+                <button type="button" onclick="copyExample(this)">Copy code</button>
+            </div>
+            <pre><code>numbers = [10, 20, 30]
+print(numbers[5])</code></pre>
+        </div>
+
+        <div class="example-output">
+            <span>EXPECTED ERROR OUTPUT</span>
+            <pre>IndexError: list index out of range</pre>
+        </div>
+
+        <div class="example-output">
+            <span>HOW TO FIX</span>
+            <pre>numbers = [10, 20, 30]
+print(numbers[2])</pre>
+        </div>
+    </article>
+
+    <!-- 06 ZERO DIVISION ERROR -->
+    <article class="panel code-example-card">
+        <span class="lesson-number">06</span>
+        <span class="pill">Beginner</span>
+        <h3>ZeroDivisionError</h3>
+        <p>Occurs when a number is divided or calculated using zero as the denominator.</p>
+
+        <div class="lesson-examples">
+            <span>KEY CONCEPTS</span>
+            <strong>Division, mathematical operators and zero</strong>
+        </div>
+
+        <div class="example-code">
+            <div class="code-header">
+                <span>PYTHON</span>
+                <button type="button" onclick="copyExample(this)">Copy code</button>
+            </div>
             <pre><code>a = 10
-b = 5
-
-print(a + b)
-print(a - b)
-print(a * b)
+b = 0
 print(a / b)</code></pre>
         </div>
 
         <div class="example-output">
-            <span>EXPECTED OUTPUT</span>
-            <pre>15
-5
-50
-2.0</pre>
-        </div>
-
-    </article>
-
-
-    <!-- 05 IF ELSE -->
-
-    <article class="panel code-example-card">
-
-        <span class="lesson-number">05</span>
-        <h3>If / Else</h3>
-
-        <p>Conditional statements make decisions.</p>
-
-        <div class="example-code">
-            <div class="code-header">
-                <span>PYTHON</span>
-                <button type="button" onclick="copyExample(this)">
-                    Copy code
-                </button>
-            </div>
-
-            <pre><code>age = 20
-
-if age >= 18:
-    print("Adult")
-else:
-    print("Minor")</code></pre>
+            <span>EXPECTED ERROR OUTPUT</span>
+            <pre>ZeroDivisionError: division by zero</pre>
         </div>
 
         <div class="example-output">
-            <span>EXPECTED OUTPUT</span>
-            <pre>Adult</pre>
-        </div>
+            <span>HOW TO FIX</span>
+            <pre>a = 10
+b = 2
 
+if b != 0:
+    print(a / b)</pre>
+        </div>
     </article>
 
-
-    <!-- 06 LOOPS -->
-
+    <!-- 07 VALUE ERROR -->
     <article class="panel code-example-card">
-
-        <span class="lesson-number">06</span>
-        <h3>Loops</h3>
-
-        <p>Loops repeat a block of code.</p>
-
-        <div class="example-code">
-            <div class="code-header">
-                <span>PYTHON</span>
-                <button type="button" onclick="copyExample(this)">
-                    Copy code
-                </button>
-            </div>
-
-            <pre><code>for i in range(1, 6):
-    print(i)</code></pre>
-        </div>
-
-        <div class="example-output">
-            <span>EXPECTED OUTPUT</span>
-            <pre>1
-2
-3
-4
-5</pre>
-        </div>
-
-    </article>
-
-
-    <!-- 07 FUNCTIONS -->
-
-    <article class="panel code-example-card">
-
         <span class="lesson-number">07</span>
-        <h3>Functions</h3>
+        <span class="pill">Intermediate</span>
+        <h3>ValueError</h3>
+        <p>Occurs when a function receives a value of the correct type but an invalid value.</p>
 
-        <p>Functions organize reusable blocks of code.</p>
+        <div class="lesson-examples">
+            <span>KEY CONCEPTS</span>
+            <strong>Type conversion, int() and invalid values</strong>
+        </div>
 
         <div class="example-code">
             <div class="code-header">
                 <span>PYTHON</span>
-                <button type="button" onclick="copyExample(this)">
-                    Copy code
-                </button>
+                <button type="button" onclick="copyExample(this)">Copy code</button>
             </div>
-
-            <pre><code>def greet():
-    print("Hello Python!")
-
-greet()</code></pre>
+            <pre><code>number = int("hello")</code></pre>
         </div>
 
         <div class="example-output">
-            <span>EXPECTED OUTPUT</span>
-            <pre>Hello Python!</pre>
+            <span>EXPECTED ERROR OUTPUT</span>
+            <pre>ValueError: invalid literal for int()</pre>
         </div>
 
+        <div class="example-output">
+            <span>HOW TO FIX</span>
+            <pre>number = int("100")
+print(number)</pre>
+        </div>
     </article>
 
-
-    <!-- 08 LISTS -->
-
+    <!-- 08 KEY ERROR -->
     <article class="panel code-example-card">
-
         <span class="lesson-number">08</span>
-        <h3>Lists</h3>
+        <span class="pill">Intermediate</span>
+        <h3>KeyError</h3>
+        <p>Occurs when trying to access a dictionary key that does not exist.</p>
 
-        <p>Lists store multiple values in one variable.</p>
+        <div class="lesson-examples">
+            <span>KEY CONCEPTS</span>
+            <strong>Dictionaries, keys and key-value pairs</strong>
+        </div>
 
         <div class="example-code">
             <div class="code-header">
                 <span>PYTHON</span>
-                <button type="button" onclick="copyExample(this)">
-                    Copy code
-                </button>
+                <button type="button" onclick="copyExample(this)">Copy code</button>
             </div>
-
-            <pre><code>fruits = ["Apple", "Mango", "Banana"]
-
-print(fruits[0])
-print(fruits[1])</code></pre>
+            <pre><code>student = {"name": "John"}
+print(student["age"])</code></pre>
         </div>
 
         <div class="example-output">
-            <span>EXPECTED OUTPUT</span>
-            <pre>Apple
-Mango</pre>
+            <span>EXPECTED ERROR OUTPUT</span>
+            <pre>KeyError: 'age'</pre>
         </div>
 
+        <div class="example-output">
+            <span>HOW TO FIX</span>
+            <pre>student = {"name": "John"}
+print(student.get("age", "Not found"))</pre>
+        </div>
     </article>
 
-
-    <!-- 09 DICTIONARIES -->
-
+    <!-- 09 ATTRIBUTE ERROR -->
     <article class="panel code-example-card">
-
         <span class="lesson-number">09</span>
-        <h3>Dictionaries</h3>
+        <span class="pill">Intermediate</span>
+        <h3>AttributeError</h3>
+        <p>Occurs when an object does not have the requested attribute or method.</p>
 
-        <p>Dictionaries store information using key-value pairs.</p>
+        <div class="lesson-examples">
+            <span>KEY CONCEPTS</span>
+            <strong>Objects, attributes and methods</strong>
+        </div>
 
         <div class="example-code">
             <div class="code-header">
                 <span>PYTHON</span>
-                <button type="button" onclick="copyExample(this)">
-                    Copy code
-                </button>
+                <button type="button" onclick="copyExample(this)">Copy code</button>
             </div>
-
-            <pre><code>student = {
-    "name": "Alex",
-    "age": 20
-}
-
-print(student["name"])</code></pre>
+            <pre><code>number = 10
+number.append(20)</code></pre>
         </div>
 
         <div class="example-output">
-            <span>EXPECTED OUTPUT</span>
-            <pre>Alex</pre>
+            <span>EXPECTED ERROR OUTPUT</span>
+            <pre>AttributeError: 'int' object has no attribute 'append'</pre>
         </div>
 
+        <div class="example-output">
+            <span>HOW TO FIX</span>
+            <pre>numbers = [10]
+numbers.append(20)
+print(numbers)</pre>
+        </div>
     </article>
 
-
-    <!-- 10 EXCEPTION HANDLING -->
-
+    <!-- 10 FILE NOT FOUND ERROR -->
     <article class="panel code-example-card">
-
         <span class="lesson-number">10</span>
-        <h3>Exception Handling</h3>
+        <span class="pill">Intermediate</span>
+        <h3>FileNotFoundError</h3>
+        <p>Occurs when Python tries to open a file that cannot be found at the given path.</p>
 
-        <p>Handle errors without stopping the program unexpectedly.</p>
+        <div class="lesson-examples">
+            <span>KEY CONCEPTS</span>
+            <strong>Files, file paths and file handling</strong>
+        </div>
 
         <div class="example-code">
             <div class="code-header">
                 <span>PYTHON</span>
-                <button type="button" onclick="copyExample(this)">
-                    Copy code
-                </button>
+                <button type="button" onclick="copyExample(this)">Copy code</button>
             </div>
-
-            <pre><code>try:
-    print(10 / 0)
-
-except ZeroDivisionError:
-    print("Cannot divide by zero")</code></pre>
+            <pre><code>with open("unknown.txt", "r") as file:
+    print(file.read())</code></pre>
         </div>
 
         <div class="example-output">
-            <span>EXPECTED OUTPUT</span>
-            <pre>Cannot divide by zero</pre>
+            <span>EXPECTED ERROR OUTPUT</span>
+            <pre>FileNotFoundError: [Errno 2] No such file or directory</pre>
         </div>
 
+        <div class="example-output">
+            <span>HOW TO FIX</span>
+            <pre>with open("unknown.txt", "w") as file:
+    file.write("Hello Python")</pre>
+        </div>
     </article>
 
 </section>
-
 
 <!-- LEARNING TIP -->
 
 <div class="notice">
     <strong>Learning tip</strong>
-
     <p>
-        Start with one concept, write a small example yourself,
-        analyse it, and read the hint carefully.
-        CodeFix AI provides guided hints rather than executing
-        or automatically repairing submitted programs.
+        Start with one error type. Study the example, understand
+        why the error happens and try correcting the code yourself.
+        Then submit your code to CodeFix AI for analysis.
     </p>
 </div>
-
 
 <!-- COPY CODE FUNCTION -->
 
 <script>
-
 function copyExample(button) {
 
     const code = button.closest(".example-code")
@@ -438,7 +395,6 @@ function copyExample(button) {
     navigator.clipboard.writeText(code).then(function() {
 
         const originalText = button.innerText;
-
         button.innerText = "Copied!";
 
         setTimeout(function() {
@@ -454,9 +410,7 @@ function copyExample(button) {
         }, 1500);
 
     });
-
 }
-
 </script>
 
 {% endblock %}
