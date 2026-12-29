@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Create Account | CodeFix AI{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-intro"><span class="eyebrow">START YOUR LEARNING JOURNEY</span><h1>Build better Python habits.</h1><p>Create an account to analyse code, review your past submissions and discover what to practise next.</p><div class="auth-points"><span>01&nbsp; Personal submission history</span><span>02&nbsp; Error pattern insights</span><span>03&nbsp; Guided learning topics</span></div></div>
+  <section class="panel auth-panel"><span class="eyebrow">GET STARTED</span><h2>Create your account</h2><p class="muted">It only takes a moment.</p>
+    <form method="post"><label for="username">Username</label><input id="username" name="username" placeholder="Your name" autocomplete="username" maxlength="60" required>
+    <label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+    <label for="password">Password</label><input id="password" name="password" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="new-password" required>
+    <button class="btn btn-primary btn-full" type="submit">Create account <span>→</span></button></form>
+    <p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+  </section>
+</section>{% endblock %}

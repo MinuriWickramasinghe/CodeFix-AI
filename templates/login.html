@@ -1,0 +1,86 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | CodeFix AI{% endblock %}
+
+{% block content %}
+
+<!-- Animated Tagline -->
+<div class="auth-tagline">
+    Write Code. Find Errors. Become Better.
+</div>
+
+<!-- Login Layout -->
+<section class="auth-layout">
+
+    <!-- Welcome Glass Card -->
+    <div class="auth-intro">
+
+        <span class="eyebrow">YOUR PYTHON LEARNING COMPANION</span>
+
+        <h1>Welcome back.</h1>
+
+        <p>
+            Continue learning from your coding mistakes
+            and build stronger Python skills.
+        </p>
+
+        <div class="auth-points">
+            <span>01&nbsp; Analyse your code</span>
+            <span>02&nbsp; Understand error patterns</span>
+            <span>03&nbsp; Improve with practice</span>
+        </div>
+
+    </div>
+
+    <!-- Login Form Card -->
+    <section class="panel auth-panel">
+
+        <span class="eyebrow">WELCOME BACK</span>
+
+        <h2>Login to CodeFix AI</h2>
+
+        <p class="muted">
+            Enter your account details to continue.
+        </p>
+
+        <form method="post">
+
+            <label for="email">Email address</label>
+
+            <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button class="btn btn-primary btn-full" type="submit">
+                Login to account <span>→</span>
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Create one</a>
+        </p>
+
+    </section>
+
+</section>
+
+{% endblock %}

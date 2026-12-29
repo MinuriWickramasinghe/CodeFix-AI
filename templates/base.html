@@ -1,0 +1,264 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d18">
+
+    <title>{% block title %}CodeFix AI{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+
+        <a class="brand" href="{{ url_for('home') }}">
+            CodeFix AI
+        </a>
+
+        {% if session.get('user_id') %}
+
+        <nav class="main-nav">
+
+            <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}"
+               href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+
+            <a class="{{ 'active' if request.endpoint in ['analyze','result'] else '' }}"
+               href="{{ url_for('analyze') }}">
+                Code Analysis
+            </a>
+
+            <a class="{{ 'active' if request.endpoint == 'history' else '' }}"
+               href="{{ url_for('history') }}">
+                History
+            </a>
+
+            <a class="{{ 'active' if request.endpoint == 'learning' else '' }}"
+               href="{{ url_for('learning') }}">
+                Learning Center
+            </a>
+
+        </nav>
+
+        <div class="nav-user">
+
+            <span>{{ session.get('username') }}</span>
+
+            <a href="{{ url_for('logout') }}"
+   class="logout-link"
+   onclick="openLogoutPopup(event)">
+    Logout
+</a>
+
+        </div>
+
+        {% else %}
+
+        <nav class="main-nav auth-nav">
+
+            <a href="{{ url_for('login') }}">Login</a>
+
+            <a class="nav-register" href="{{ url_for('register') }}">
+                Create account
+            </a>
+
+        </nav>
+
+        {% endif %}
+
+    </div>
+</header>
+
+
+<main class="page-shell">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% for category, message in messages %}
+
+            <div class="flash {{ category }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+
+<footer class="site-footer">
+
+    <span>CodeFix AI</span>
+
+    <span>Learn Python. Fix Mistakes. Grow Smarter.</span>
+
+</footer>
+
+
+{% if session.get('user_id') %}
+
+<!-- LOGOUT CONFIRMATION POPUP -->
+
+<div class="logout-overlay" id="logoutPopup">
+
+    <div class="logout-modal">
+
+        <div class="logout-icon">
+            <span>!</span>
+        </div>
+
+        <h2>Logout Confirmation</h2>
+
+        <p>
+            Are you sure you want to logout from CodeFix AI?
+        </p>
+
+        <div class="logout-actions">
+
+            <button type="button"
+                    class="logout-cancel"
+                    onclick="closeLogoutPopup()">
+                Cancel
+            </button>
+
+            <a href="{{ url_for('logout') }}"
+               class="logout-confirm">
+                Yes, Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LOGOUT POPUP JAVASCRIPT -->
+
+<script>
+
+    function openLogoutPopup(event) {
+
+        event.preventDefault();
+
+        document.getElementById("logoutPopup")
+            .classList.add("active");
+
+    }
+
+
+    function closeLogoutPopup() {
+
+        document.getElementById("logoutPopup")
+            .classList.remove("active");
+
+    }
+
+
+    document.getElementById("logoutPopup")
+        .addEventListener("click", function(event) {
+
+            if (event.target === this) {
+                closeLogoutPopup();
+            }
+
+        });
+
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+            closeLogoutPopup();
+        }
+
+    });
+
+</script>
+
+{% endif %}
+
+{% if session.get('user_id') %}
+
+<div class="logout-overlay" id="logoutPopup">
+
+    <div class="logout-modal">
+
+        <div class="logout-icon">
+            <span>!</span>
+        </div>
+
+        <h2>Logout Confirmation</h2>
+
+        <p>Are you sure you want to logout from CodeFix AI?</p>
+
+        <div class="logout-actions">
+
+            <button type="button"
+                    class="logout-cancel"
+                    onclick="closeLogoutPopup()">
+                Cancel
+            </button>
+
+            <a href="{{ url_for('logout') }}"
+               class="logout-confirm">
+                Yes, Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function openLogoutPopup(event) {
+    event.preventDefault();
+
+    const popup = document.getElementById("logoutPopup");
+
+    if (popup) {
+        popup.classList.add("active");
+    }
+}
+
+function closeLogoutPopup() {
+    const popup = document.getElementById("logoutPopup");
+
+    if (popup) {
+        popup.classList.remove("active");
+    }
+}
+
+const logoutPopup = document.getElementById("logoutPopup");
+
+if (logoutPopup) {
+    logoutPopup.addEventListener("click", function(event) {
+        if (event.target === logoutPopup) {
+            closeLogoutPopup();
+        }
+    });
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeLogoutPopup();
+    }
+});
+</script>
+
+
+{% endif %}
+
+
+
+</body>
+</html>

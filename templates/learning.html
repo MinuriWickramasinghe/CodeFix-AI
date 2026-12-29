@@ -1,0 +1,462 @@
+
+{% extends "base.html" %}
+{% block title %}Learning Center | CodeFix AI{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <span class="eyebrow">LEARN AT YOUR OWN PACE</span>
+    <h1>Python Learning Center</h1>
+    <p class="muted">
+        Learn Python concepts with simple explanations and practical examples.
+    </p>
+</div>
+
+<div class="learning-intro panel">
+    <div>
+        <span class="eyebrow">YOUR NEXT STEP</span>
+        <h2>Build understanding, one concept at a time.</h2>
+        <p>
+            Choose a topic, study the example code and practise it
+            in the Code Analysis workspace.
+        </p>
+    </div>
+
+    <a class="btn btn-primary" href="{{ url_for('analyze') }}">
+        Go to code analysis →
+    </a>
+</div>
+
+
+<!-- PYTHON LESSONS -->
+
+<section class="lesson-grid">
+
+    {% for topic in topics %}
+
+    <article class="panel lesson-card">
+
+        <div class="lesson-top">
+            <span class="lesson-number">
+                {{ '%02d'|format(loop.index) }}
+            </span>
+
+            <span class="pill">{{ topic.level }}</span>
+        </div>
+
+        <h2>{{ topic.name }}</h2>
+
+        <p>{{ topic.description }}</p>
+
+        <div class="lesson-examples">
+            <span>KEY CONCEPTS</span>
+            <strong>{{ topic.examples }}</strong>
+        </div>
+
+        <a class="text-link" href="{{ url_for('analyze') }}">
+            Practise this topic →
+        </a>
+
+    </article>
+
+    {% endfor %}
+
+</section>
+
+
+<!-- PYTHON EXAMPLE CODE SECTION -->
+
+<div class="examples-heading">
+    <span class="eyebrow">PRACTICAL PYTHON</span>
+    <h2>Python Example Codes</h2>
+    <p class="muted">
+        Explore these beginner-friendly examples and understand
+        how Python works.
+    </p>
+</div>
+
+
+<section class="code-example-grid">
+
+
+    <!-- 01 VARIABLES -->
+
+    <article class="panel code-example-card">
+
+        <span class="lesson-number">01</span>
+        <h3>Variables</h3>
+
+        <p>Variables are used to store information.</p>
+
+        <div class="example-code">
+            <div class="code-header">
+                <span>PYTHON</span>
+                <button type="button" onclick="copyExample(this)">
+                    Copy code
+                </button>
+            </div>
+
+            <pre><code>name = "Alex"
+age = 20
+
+print(name)
+print(age)</code></pre>
+        </div>
+
+        <div class="example-output">
+            <span>EXPECTED OUTPUT</span>
+            <pre>Alex
+20</pre>
+        </div>
+
+    </article>
+
+
+    <!-- 02 DATA TYPES -->
+
+    <article class="panel code-example-card">
+
+        <span class="lesson-number">02</span>
+        <h3>Data Types</h3>
+
+        <p>Python supports different types of data.</p>
+
+        <div class="example-code">
+            <div class="code-header">
+                <span>PYTHON</span>
+                <button type="button" onclick="copyExample(this)">
+                    Copy code
+                </button>
+            </div>
+
+            <pre><code>name = "Python"
+age = 20
+price = 99.5
+is_active = True
+
+print(type(name))
+print(type(age))</code></pre>
+        </div>
+
+        <div class="example-output">
+            <span>EXPECTED OUTPUT</span>
+            <pre>&lt;class 'str'&gt;
+&lt;class 'int'&gt;</pre>
+        </div>
+
+    </article>
+
+
+    <!-- 03 INPUT OUTPUT -->
+
+    <article class="panel code-example-card">
+
+        <span class="lesson-number">03</span>
+        <h3>Input &amp; Output</h3>
+
+        <p>Use input() to get information from users.</p>
+
+        <div class="example-code">
+            <div class="code-header">
+                <span>PYTHON</span>
+                <button type="button" onclick="copyExample(this)">
+                    Copy code
+                </button>
+            </div>
+
+            <pre><code>name = input("Enter your name: ")
+
+print("Hello", name)</code></pre>
+        </div>
+
+        <div class="example-output">
+            <span>EXPECTED OUTPUT</span>
+            <pre>Enter your name: Alex
+Hello Alex</pre>
+        </div>
+
+    </article>
+
+
+    <!-- 04 OPERATORS -->
+
+    <article class="panel code-example-card">
+
+        <span class="lesson-number">04</span>
+        <h3>Operators</h3>
+
+        <p>Operators perform mathematical calculations.</p>
+
+        <div class="example-code">
+            <div class="code-header">
+                <span>PYTHON</span>
+                <button type="button" onclick="copyExample(this)">
+                    Copy code
+                </button>
+            </div>
+
+            <pre><code>a = 10
+b = 5
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)</code></pre>
+        </div>
+
+        <div class="example-output">
+            <span>EXPECTED OUTPUT</span>
+            <pre>15
+5
+50
+2.0</pre>
+        </div>
+
+    </article>
+
+
+    <!-- 05 IF ELSE -->
+
+    <article class="panel code-example-card">
+
+        <span class="lesson-number">05</span>
+        <h3>If / Else</h3>
+
+        <p>Conditional statements make decisions.</p>
+
+        <div class="example-code">
+            <div class="code-header">
+                <span>PYTHON</span>
+                <button type="button" onclick="copyExample(this)">
+                    Copy code
+                </button>
+            </div>
+
+            <pre><code>age = 20
+
+if age >= 18:
+    print("Adult")
+else:
+    print("Minor")</code></pre>
+        </div>
+
+        <div class="example-output">
+            <span>EXPECTED OUTPUT</span>
+            <pre>Adult</pre>
+        </div>
+
+    </article>
+
+
+    <!-- 06 LOOPS -->
+
+    <article class="panel code-example-card">
+
+        <span class="lesson-number">06</span>
+        <h3>Loops</h3>
+
+        <p>Loops repeat a block of code.</p>
+
+        <div class="example-code">
+            <div class="code-header">
+                <span>PYTHON</span>
+                <button type="button" onclick="copyExample(this)">
+                    Copy code
+                </button>
+            </div>
+
+            <pre><code>for i in range(1, 6):
+    print(i)</code></pre>
+        </div>
+
+        <div class="example-output">
+            <span>EXPECTED OUTPUT</span>
+            <pre>1
+2
+3
+4
+5</pre>
+        </div>
+
+    </article>
+
+
+    <!-- 07 FUNCTIONS -->
+
+    <article class="panel code-example-card">
+
+        <span class="lesson-number">07</span>
+        <h3>Functions</h3>
+
+        <p>Functions organize reusable blocks of code.</p>
+
+        <div class="example-code">
+            <div class="code-header">
+                <span>PYTHON</span>
+                <button type="button" onclick="copyExample(this)">
+                    Copy code
+                </button>
+            </div>
+
+            <pre><code>def greet():
+    print("Hello Python!")
+
+greet()</code></pre>
+        </div>
+
+        <div class="example-output">
+            <span>EXPECTED OUTPUT</span>
+            <pre>Hello Python!</pre>
+        </div>
+
+    </article>
+
+
+    <!-- 08 LISTS -->
+
+    <article class="panel code-example-card">
+
+        <span class="lesson-number">08</span>
+        <h3>Lists</h3>
+
+        <p>Lists store multiple values in one variable.</p>
+
+        <div class="example-code">
+            <div class="code-header">
+                <span>PYTHON</span>
+                <button type="button" onclick="copyExample(this)">
+                    Copy code
+                </button>
+            </div>
+
+            <pre><code>fruits = ["Apple", "Mango", "Banana"]
+
+print(fruits[0])
+print(fruits[1])</code></pre>
+        </div>
+
+        <div class="example-output">
+            <span>EXPECTED OUTPUT</span>
+            <pre>Apple
+Mango</pre>
+        </div>
+
+    </article>
+
+
+    <!-- 09 DICTIONARIES -->
+
+    <article class="panel code-example-card">
+
+        <span class="lesson-number">09</span>
+        <h3>Dictionaries</h3>
+
+        <p>Dictionaries store information using key-value pairs.</p>
+
+        <div class="example-code">
+            <div class="code-header">
+                <span>PYTHON</span>
+                <button type="button" onclick="copyExample(this)">
+                    Copy code
+                </button>
+            </div>
+
+            <pre><code>student = {
+    "name": "Alex",
+    "age": 20
+}
+
+print(student["name"])</code></pre>
+        </div>
+
+        <div class="example-output">
+            <span>EXPECTED OUTPUT</span>
+            <pre>Alex</pre>
+        </div>
+
+    </article>
+
+
+    <!-- 10 EXCEPTION HANDLING -->
+
+    <article class="panel code-example-card">
+
+        <span class="lesson-number">10</span>
+        <h3>Exception Handling</h3>
+
+        <p>Handle errors without stopping the program unexpectedly.</p>
+
+        <div class="example-code">
+            <div class="code-header">
+                <span>PYTHON</span>
+                <button type="button" onclick="copyExample(this)">
+                    Copy code
+                </button>
+            </div>
+
+            <pre><code>try:
+    print(10 / 0)
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")</code></pre>
+        </div>
+
+        <div class="example-output">
+            <span>EXPECTED OUTPUT</span>
+            <pre>Cannot divide by zero</pre>
+        </div>
+
+    </article>
+
+</section>
+
+
+<!-- LEARNING TIP -->
+
+<div class="notice">
+    <strong>Learning tip</strong>
+
+    <p>
+        Start with one concept, write a small example yourself,
+        analyse it, and read the hint carefully.
+        CodeFix AI provides guided hints rather than executing
+        or automatically repairing submitted programs.
+    </p>
+</div>
+
+
+<!-- COPY CODE FUNCTION -->
+
+<script>
+
+function copyExample(button) {
+
+    const code = button.closest(".example-code")
+                       .querySelector("code")
+                       .innerText;
+
+    navigator.clipboard.writeText(code).then(function() {
+
+        const originalText = button.innerText;
+
+        button.innerText = "Copied!";
+
+        setTimeout(function() {
+            button.innerText = originalText;
+        }, 1500);
+
+    }).catch(function() {
+
+        button.innerText = "Copy failed";
+
+        setTimeout(function() {
+            button.innerText = "Copy code";
+        }, 1500);
+
+    });
+
+}
+
+</script>
+
+{% endblock %}

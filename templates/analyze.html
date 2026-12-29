@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Code Analysis | CodeFix AI{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">PYTHON CODE ANALYSIS</span><h1>Understand your code.</h1><p class="muted">Submit Python code to identify supported error patterns and receive a learning hint.</p></div>
+<section class="panel editor-panel"><form method="post"><label for="title">Submission title</label><input id="title" name="title" maxlength="100" placeholder="e.g. Loops practice">
+<label for="code">Your Python code</label><textarea id="code" name="code" class="code-editor" rows="16" spellcheck="false" placeholder="def greet(name):&#10;    print('Hello', name)&#10;&#10;greet('Python')" required></textarea>
+<div class="editor-footer"><span>Python · Maximum 1 MB</span><button class="btn btn-primary" type="submit">Analyse code <span>→</span></button></div></form>
+<div class="upload-divider"><span>OR UPLOAD A PYTHON FILE</span></div>
+<form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" class="upload-form"><input type="file" name="python_file" accept=".py" required><button class="btn btn-secondary" type="submit">Upload and analyse</button></form>
+</section>
+<div class="notice"><strong>Analysis note</strong><p>Your submitted code is not executed. CodeFix AI uses Python syntax-tree analysis, selected static checks and a machine-learning suggestion. It cannot guarantee detection of every runtime or logical error.</p></div>
+{% endblock %}
